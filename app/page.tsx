@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   FileText,
@@ -18,8 +17,8 @@ import {
   Star,
   ChevronDown,
 } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
 import { useMemo } from "react";
+import Link from "next/link";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -195,7 +194,7 @@ export default function Landing() {
       {/* Navbar */}
       <nav className="fixed top-0 w-full z-50 glass-card border-b border-border/50">
         <div className="container mx-auto flex items-center justify-between h-16 px-4">
-          <Link to="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-primary-foreground" />
             </div>
@@ -222,12 +221,12 @@ export default function Landing() {
             </a>
           </div>
           <div className="flex items-center gap-3">
-            <Link to="/login">
+            <Link href="/login">
               <Button variant="ghost" size="sm">
                 Log In
               </Button>
             </Link>
-            <Link to="/dashboard">
+            <Link href="/dashboard">
               <Button variant="hero" size="sm">
                 Get Started
               </Button>
@@ -239,7 +238,11 @@ export default function Landing() {
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-44 md:pb-32 particle-bg overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <img src={heroBg} alt="" className="w-full h-full object-cover" />
+          <img
+            src={"/hero-bg.jpg"}
+            alt=""
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background" />
         </div>
 
@@ -312,7 +315,7 @@ export default function Landing() {
               custom={3}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <Link to="/dashboard">
+              <Link href="/dashboard">
                 <Button variant="hero" size="xl">
                   Start Creating Free <ArrowRight className="w-5 h-5" />
                 </Button>
